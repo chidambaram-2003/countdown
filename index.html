@@ -1,0 +1,188 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emc</title>
+</head>
+<body   onmouseover="moveCl()" >
+<div data-src="cmlw34zst0000ky04z3j1hnmi" style="display: block; width: 100%;"></div>
+<script src="https://share.gridapps.net/js/widget-shadow.js" type="text/javascript" async></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>T20 World Cup Semifinal</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',Arial,sans-serif;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Tournament Title */
+.tournament{
+  font-size:3rem;
+  font-weight:bold;
+  margin-bottom:10px;
+  background:linear-gradient(90deg,#00f2fe,#f43f5e);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #00f2fe; }
+  to{ text-shadow:0 0 25px #f43f5e; }
+}
+
+/* Badge */
+.badge{
+  background:#f43f5e;
+  padding:6px 18px;
+  border-radius:20px;
+  font-size:0.9rem;
+  margin-bottom:30px;
+  box-shadow:0 0 15px #f43f5e;
+}
+
+/* Teams Section */
+.teams{
+  display:flex;
+  align-items:center;
+  gap:40px;
+  margin-bottom:40px;
+}
+
+.team{
+  text-align:center;
+}
+
+.team h2{
+  font-size:1.8rem;
+  margin-top:10px;
+}
+
+.vs{
+  font-size:2rem;
+  font-weight:bold;
+  color:#facc15;
+}
+
+/* Countdown Box */
+.countdown{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  padding:30px 60px;
+  border-radius:25px;
+  font-size:2.5rem;
+  box-shadow:0 0 40px rgba(37,99,235,0.6);
+  transition:0.3s;
+}
+
+.countdown:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 60px rgba(244,63,94,0.8);
+}
+
+/* Match Details */
+.details{
+  margin-top:25px;
+  font-size:1rem;
+  opacity:0.8;
+}
+
+/* Floating background circles */
+.circle{
+  position:absolute;
+  border-radius:50%;
+  opacity:0.2;
+  animation:float 20s linear infinite;
+}
+
+.circle:nth-child(1){width:200px;height:200px;background:#2563eb;top:10%;left:5%;}
+.circle:nth-child(2){width:150px;height:150px;background:#f43f5e;top:60%;left:80%;}
+.circle:nth-child(3){width:120px;height:120px;background:#22c55e;top:40%;left:40%;}
+
+@keyframes float{
+  0%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-60px) rotate(180deg);}
+  100%{transform:translateY(0) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="tournament">T20 WORLD CUP 2026</div>
+<div class="badge">🔥 SEMIFINAL 1 🔥</div>
+
+<div class="teams">
+  <div class="team">
+    <h2>🇿🇦 South Africa</h2>
+  </div>
+
+  <div class="vs">VS</div>
+
+  <div class="team">
+    <h2>🇳🇿 New Zealand</h2>
+  </div>
+</div>
+
+<div class="countdown" id="countdown">Loading...</div>
+
+<div class="details">
+  📍 Venue: Dubai International Stadium <br>
+  🕖 Time: 7:00 PM IST <br>
+  🏆 Winner advances to FINAL
+</div>
+
+<script>
+const matchTime = new Date();
+matchTime.setHours(19,0,0,0);
+
+function updateCountdown(){
+  const now = new Date();
+  const diff = matchTime - now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").innerText = "MATCH STARTED! 🏏🔥";
+    clearInterval(interval);
+    return;
+  }
+
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff/(1000*60*60))%24);
+  const minutes = Math.floor((diff/(1000*60))%60);
+  const seconds = Math.floor((diff/1000)%60);
+
+  document.getElementById("countdown").innerText =
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+const interval = setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
